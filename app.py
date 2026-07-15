@@ -14,111 +14,159 @@ st.set_page_config(
 # Premium Custom CSS
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;600&display=swap');
 
 html, body, [class*="css"] {
     font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
-/* Red disclaimer block at the top */
+/* Gradient mesh banner at the top */
+.gradient-mesh {
+    height: 8px;
+    background: linear-gradient(90deg, #f5e9d4 0%, #f96bee 25%, #533afd 50%, #ea2261 75%, #9b6829 100%);
+    border-radius: 4px;
+    margin-bottom: 25px;
+    width: 100%;
+}
+
+/* Ruby red disclaimer block */
 .disclaimer-top {
-    background-color: rgba(220, 53, 69, 0.15);
-    border-left: 6px solid #ff4d4d;
+    background-color: rgba(234, 34, 97, 0.12);
+    border-left: 5px solid #ea2261;
     padding: 15px;
     border-radius: 8px;
-    font-weight: bold;
-    color: #ff4d4d;
+    font-weight: 300;
+    color: #ea2261;
     font-size: 14px;
     line-height: 1.5;
     margin-bottom: 25px;
     text-align: center;
+    letter-spacing: -0.01em;
 }
 
-/* Red disclaimer block at the bottom */
 .disclaimer-bottom {
-    background-color: rgba(220, 53, 69, 0.15);
-    border-left: 6px solid #ff4d4d;
+    background-color: rgba(234, 34, 97, 0.12);
+    border-left: 5px solid #ea2261;
     padding: 15px;
     border-radius: 8px;
-    font-weight: bold;
-    color: #ff4d4d;
+    font-weight: 300;
+    color: #ea2261;
     font-size: 14px;
     line-height: 1.5;
     margin-top: 40px;
     text-align: center;
+    letter-spacing: -0.01em;
 }
 
-/* Fixed subtle watermark overlaying the background */
+/* Watermark overlay */
 .watermark-overlay {
     position: fixed;
     bottom: 15px;
     right: 15px;
     opacity: 0.18;
     font-size: 13px;
-    font-weight: bold;
-    color: #ff4d4d;
+    font-weight: 400;
+    color: #ea2261;
     pointer-events: none;
     z-index: 9999;
 }
 
-/* Glassmorphic card styling for summary and quiz */
+/* Glassmorphic card styling matching Stripe dashboard shell */
 .glass-card {
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    padding: 25px;
+    background: rgba(28, 30, 84, 0.4);
+    border-radius: 8px;
+    border: 1px solid rgba(168, 195, 222, 0.15);
+    padding: 24px;
     margin-top: 15px;
     margin-bottom: 20px;
+}
+
+/* Tabular figures for financial numbers */
+.tabular-numbers {
+    font-family: 'IBM Plex Mono', monospace !important;
+    font-variant-numeric: tabular-nums !important;
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+    color: #f6f9fc !important;
 }
 
 /* Glowing traffic light labels */
 .traffic-badge-green {
     background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
-    box-shadow: 0 0 15px rgba(46, 204, 113, 0.4);
+    box-shadow: 0 0 12px rgba(46, 204, 113, 0.3);
     color: white;
     padding: 6px 14px;
-    border-radius: 20px;
-    font-weight: bold;
+    border-radius: 9999px;
+    font-weight: 400;
     display: inline-block;
+    font-size: 13.5px;
 }
 
 .traffic-badge-red {
-    background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
-    box-shadow: 0 0 15px rgba(231, 76, 60, 0.4);
+    background: linear-gradient(135deg, #ea2261 0%, #c0392b 100%);
+    box-shadow: 0 0 12px rgba(234, 34, 97, 0.3);
     color: white;
     padding: 6px 14px;
-    border-radius: 20px;
-    font-weight: bold;
+    border-radius: 9999px;
+    font-weight: 400;
     display: inline-block;
+    font-size: 13.5px;
 }
 
 .traffic-badge-yellow {
     background: linear-gradient(135deg, #f1c40f 0%, #f39c12 100%);
-    box-shadow: 0 0 15px rgba(241, 196, 15, 0.4);
+    box-shadow: 0 0 12px rgba(241, 196, 15, 0.3);
     color: black;
     padding: 6px 14px;
-    border-radius: 20px;
-    font-weight: bold;
+    border-radius: 9999px;
+    font-weight: 400;
     display: inline-block;
+    font-size: 13.5px;
 }
 
 .text-subtle {
-    color: #888888;
+    color: #61718a;
     font-size: 13px;
 }
 
 .quiz-explanation {
-    background-color: rgba(255, 255, 255, 0.08);
-    border-left: 4px solid #00bcff;
+    background-color: rgba(83, 58, 253, 0.08);
+    border-left: 4px solid #533afd;
     padding: 12px;
-    border-radius: 4px;
+    border-radius: 6px;
     font-size: 13.5px;
     margin-top: 8px;
-    color: #dfdfdf;
+    color: #f6f9fc;
+}
+
+/* Custom Streamlit component overrides */
+div.stButton > button {
+    background: #533afd !important;
+    color: #ffffff !important;
+    border-radius: 9999px !important;
+    border: none !important;
+    padding: 8px 24px !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    transition: all 0.2s ease-in-out !important;
+}
+
+div.stButton > button:hover {
+    background: #665efd !important;
+    box-shadow: 0 4px 15px rgba(83, 58, 253, 0.4) !important;
+}
+
+div.stButton > button:active {
+    background: #2e2b8c !important;
+}
+
+h1, h2, h3, h4 {
+    font-weight: 300 !important;
+    letter-spacing: -0.02em !important;
 }
 </style>
-<div class="watermark-overlay">⚠️ 본 정보는 참고용이며 투자 권유가 아닙니다</div>
-""", unsafe_allow_html=True)
+<div class="gradient-mesh"></div>
+<div class="watermark-overlay">⚠️ 본 정보는 참고용이며 투자 권유가 아닙니다</div>""", unsafe_allow_html=True)
 
 # 1. Initialize Session State
 if "disclaimer_accepted" not in st.session_state:
@@ -242,7 +290,7 @@ if st.session_state.filing_data and st.session_state.summary_result:
 
     # Converted Financial Figures Card (F02 unit conversion KRW)
     st.markdown("<h3>💵 오역 방지 수치 변환 정보 (원화 환산)</h3>", unsafe_allow_html=True)
-    st.info(f"📊 {summary['financial_numbers']}")
+    st.markdown(f"<div class='glass-card tabular-numbers'>📊 {summary['financial_numbers']}</div>", unsafe_allow_html=True)
 
     # F04: Interactive Gamified Quiz Section
     if st.session_state.quizzes:
